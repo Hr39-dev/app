@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0d18">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="description" content="An interactive C programming quiz game.">
+  <title>CodeQuest — C Programming Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="CodeQuest home"><span class="brand-mark">CQ</span><span>Code<span class="brand-accent">Quest</span></span></a>
+      <div class="top-actions"><span class="status-dot"></span><span class="muted">C Programming Challenge</span><button id="installBtn" class="install-btn hidden" type="button">Install app</button></div>
+    </header>
+
+    <section id="homeScreen" class="screen hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="spark">✦</span> LEARN · PLAY · LEVEL UP</div>
+        <h1>Ready to test<br>your <span class="gradient-text">C skills?</span></h1>
+        <p class="hero-sub">A quick, interactive challenge covering C fundamentals, arrays, strings, loops and logic. Build your streak and beat your best score.</p>
+        <div class="feature-row">
+          <div class="feature"><span class="feature-icon">⚡</span><span><b>10 points</b><small>per correct answer</small></span></div>
+          <div class="feature"><span class="feature-icon">⏱</span><span><b>Timed mode</b><small>optional challenge</small></span></div>
+          <div class="feature"><span class="feature-icon">🏆</span><span><b>High scores</b><small>saved on this device</small></span></div>
+        </div>
+      </div>
+
+      <section class="setup-card">
+        <div class="card-kicker">YOUR NEXT CHALLENGE</div>
+        <h2>Set up your game</h2>
+        <label for="playerName">Player name</label>
+        <input id="playerName" maxlength="24" placeholder="Enter your name" autocomplete="nickname">
+        <div class="two-fields">
+          <div><label for="difficulty">Difficulty</label><select id="difficulty"><option value="All">Mixed levels</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option><option value="Advanced">Advanced</option></select></div>
+          <div><label for="timerMode">Timer</label><select id="timerMode"><option value="off">No timer</option><option value="20">20 sec / question</option><option value="15">15 sec / question</option></select></div>
+        </div>
+        <div class="setup-note"><span>ⓘ</span> 10 random questions · 4 options · 10 points each</div>
+        <button id="startBtn" class="primary-btn">Start the quiz <span>→</span></button>
+        <p id="homeError" class="error-text" aria-live="polite"></p>
+        <div class="best-score"><span>YOUR BEST</span><strong id="bestScoreHome">—</strong></div>
+      </section>
+    </section>
+
+    <section id="quizScreen" class="screen hidden">
+      <div class="quiz-head">
+        <button id="quitBtn" class="text-btn">← Exit quiz</button>
+        <div class="quiz-player"><span class="avatar" id="playerAvatar">P</span><span id="quizPlayerName">Player</span></div>
+        <div class="score-pill">★ <span id="liveScore">0</span> pts</div>
+      </div>
+      <div class="quiz-panel">
+        <div class="quiz-meta"><span id="questionCounter">QUESTION 01 / 10</span><span id="timerLabel" class="timer-label hidden">⏱ <b id="timerValue">20</b>s</span></div>
+        <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+        <div class="question-area">
+          <div class="topic-line"><span id="topicTag" class="topic-tag">C BASICS</span><span id="difficultyTag" class="difficulty-tag">BEGINNER</span></div>
+          <h2 id="questionText">Question goes here?</h2>
+          <div id="optionsGrid" class="options-grid"></div>
+          <div id="feedbackBox" class="feedback-box hidden" aria-live="polite"></div>
+        </div>
+        <div class="quiz-footer"><span id="answeredCount">0 answered</span><button id="nextBtn" class="primary-btn next-btn" disabled>Next question <span>→</span></button></div>
+      </div>
+      <p class="keyboard-hint">Tip: You can use keys <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> to select an answer.</p>
+    </section>
+
+    <section id="resultScreen" class="screen hidden">
+      <div class="result-top"><div class="eyebrow">CHALLENGE COMPLETE</div><h1 id="resultHeading">Well played!</h1><p id="resultSub" class="hero-sub">Here is how you did.</p></div>
+      <div class="result-grid">
+        <div class="result-main">
+          <div class="score-ring" id="scoreRing"><div><strong id="finalPercent">0%</strong><small>YOUR SCORE</small></div></div>
+          <div class="score-numbers"><div><strong id="finalScore">0</strong><span>POINTS</span></div><div><strong id="correctCount">0/10</strong><span>CORRECT</span></div><div><strong id="timeTaken">—</strong><span>TIME</span></div></div>
+          <p id="resultMessage" class="result-message"></p>
+          <div class="result-actions"><button id="playAgainBtn" class="primary-btn">Play again ↻</button><button id="homeBtn" class="secondary-btn">Home</button></div>
+        </div>
+        <aside class="leader-card"><div class="leader-title">🏆 LOCAL LEADERBOARD</div><p class="muted small">Top scores saved in this browser</p><ol id="leaderboard"></ol></aside>
+      </div>
+      <div class="review-card"><div class="review-heading"><h2>Answer review</h2><span id="reviewSummary" class="muted small"></span></div><div id="reviewList"></div></div>
+    </section>
+
+    <footer class="footer"><span>CODEQUEST <span class="brand-accent">QUIZ</span></span><span>Made for curious minds · Keep practising</span></footer>
+  </main>
+  <script src="script.js"></script>
+  <script>
+    // Register offline support for the installable app.
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(console.error));
+    }
+    let installPrompt;
+    const installButton = document.getElementById("installBtn");
+    window.addEventListener("beforeinstallprompt", (event) => {
+      event.preventDefault();
+      installPrompt = event;
+      installButton.classList.remove("hidden");
+    });
+    installButton.addEventListener("click", async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      installButton.classList.add("hidden");
+    });
+    window.addEventListener("appinstalled", () => installButton.classList.add("hidden"));
+  </script>
+</body>
+</html>
